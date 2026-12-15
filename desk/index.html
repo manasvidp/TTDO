@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Decision Desk · The Decision Office</title>
+<title>Decision Desk</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318373B'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23FFF4EA' stroke-width='1.5'/%3E%3Ctext x='16' y='20' font-family='monospace' font-size='9' fill='%23FFF4EA' text-anchor='middle'%3ETDO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,10 +14,17 @@
 :root{
   --ink:#18373B; --ink-2:#22484D; --ink-3:#10282B; --ivory:#EDDCC6; --paper:#FFF4EA; --doc:#FFFAF3;
   --rule:#E3CDB0; --muted:#4C5A5B; --red:#BF4646; --red-ink:#A33A3A; --teal:#2E616B; --green:#2E6A4F; --on-ink:#FFF4EA; --on-ink-muted:#B9CBCD;
-  --focus:#2E616B;
+  --focus:#2E616B; --side-bg:#18373B; --sel:#F6EBDC; --cell-focus:#FFFFFF; --hint:#7A8788;
+  color-scheme:light;
   --display:'Libre Caslon Display',Georgia,serif; --body:'Libre Franklin','Helvetica Neue',Arial,sans-serif; --mono:'IBM Plex Mono',Menlo,Consolas,monospace;
   --side:272px;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#EADFD0; --ink-2:#D9CDBC; --paper:#122A2D; --doc:#183236; --ivory:#22403F; --rule:#34514F; --muted:#A9B8B9;
+  --red-ink:#F0A49C; --teal:#8CC1CB; --green:#8FCFAF; --focus:#8CC1CB; --side-bg:#0B1E20; --sel:#203B3B; --cell-focus:#1F3A3E; --hint:#93A3A4; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#EADFD0; --ink-2:#D9CDBC; --paper:#122A2D; --doc:#183236; --ivory:#22403F; --rule:#34514F; --muted:#A9B8B9;
+  --red-ink:#F0A49C; --teal:#8CC1CB; --green:#8FCFAF; --focus:#8CC1CB; --side-bg:#0B1E20; --sel:#203B3B; --cell-focus:#1F3A3E; --hint:#93A3A4; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -27,19 +34,19 @@ button,input,select{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);height:100vh}
 
 /* sidebar */
-.side{background:var(--ink);color:var(--on-ink);display:flex;flex-direction:column;min-height:0;--focus:#7EACB5}
+.side{background:var(--side-bg);color:var(--on-ink);display:flex;flex-direction:column;min-height:0;--focus:#7EACB5}
 .brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;font-family:var(--display);font-size:19px}
 .mark{width:28px;height:28px;border:1.5px solid var(--on-ink);display:grid;place-items:center;font-family:var(--mono);font-size:9.5px;flex:none}
 .brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-ink-muted)}
 .side-tools{padding:0 12px 10px;display:grid;gap:8px}
-.search{width:100%;background:var(--ink-2);border:1px solid #2F5559;color:var(--on-ink);padding:8px 10px;border-radius:2px}
+.search{width:100%;background:#22484D;border:1px solid #2F5559;color:var(--on-ink);padding:8px 10px;border-radius:2px}
 .search::placeholder{color:#93A9AB}
 .new-wrap{position:relative}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px;cursor:pointer;font-weight:600;font-size:13.5px;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.small{padding:6px 10px;font-size:13px}
 .btn.danger{border-color:var(--red-ink);color:var(--red-ink);background:transparent}
-.side .btn{width:100%;background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.side .btn{width:100%;background:#FFF4EA;color:#18373B;border-color:#FFF4EA}
 .menu{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--doc);color:var(--ink);border:1px solid var(--ink);box-shadow:4px 5px 0 rgba(16,40,43,.3);padding:6px 0;display:none}
 .menu.open{display:block}
 .menu button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 12px;cursor:pointer;font-size:14px}
@@ -51,8 +58,8 @@ button,input,select{font:inherit;color:inherit}
 .grp{margin-top:10px}
 .grp>.gh{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:4px 8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-ink-muted)}
 .item{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:2px;font-size:14px;color:var(--on-ink)}
-.item:hover{background:var(--ink-2)}
-.item[aria-current="true"]{background:var(--paper);color:var(--ink)}
+.item:hover{background:#22484D}
+.item[aria-current="true"]{background:#FFF4EA;color:#18373B}
 .item .ic{font-family:var(--mono);font-size:10px;width:22px;flex:none;text-align:center;border:1px solid currentColor;opacity:.8;padding:1px 0}
 .item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-foot{padding:10px 12px 14px;border-top:1px solid #2F5559;display:grid;gap:8px;font-size:12px;color:var(--on-ink-muted)}
@@ -90,7 +97,7 @@ button,input,select{font:inherit;color:inherit}
 .tb button:focus-visible{outline:2px solid var(--focus)}
 .tb .sep{width:1px;background:var(--rule);margin:4px 4px}
 .ed{min-height:60vh;font-size:16.5px;line-height:1.65;outline:none}
-.ed:empty::before{content:"Type / for blocks, or just start writing.";color:#8A9697}
+.ed:empty::before{content:"Type / for blocks, or just start writing.";color:var(--hint)}
 .ed h1,.ed h2,.ed h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:1.2em 0 .35em}
 .ed h1{font-size:32px}.ed h2{font-size:25px}.ed h3{font-size:20px}
 .ed p{margin:0 0 .7em}
@@ -102,7 +109,7 @@ button,input,select{font:inherit;color:inherit}
 .ed ul.check li.done{color:var(--muted);text-decoration:line-through}
 .ed ul.check li.done::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--doc)}
 .ed hr{border:0;border-top:1px solid var(--rule);margin:1.4em 0}
-.ed .hint{color:#7A8788;font-style:italic}
+.ed .hint{color:var(--hint);font-style:italic}
 .ed table{border-collapse:collapse;margin:0 0 1em;width:100%}
 .ed td,.ed th{border:1px solid var(--rule);padding:6px 8px;vertical-align:top}
 .ed a{color:var(--teal)}
@@ -122,16 +129,18 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:14px}
 .grid thead th.rn{z-index:3}
 .colh{display:flex;flex-direction:column}
 .colh .L{font-family:var(--mono);font-size:10px;color:var(--muted);padding:3px 8px 0}
-.colh input{border:0;background:transparent;font-weight:600;padding:2px 8px 5px;width:100%}
-.grid td input{display:block;width:100%;border:0;background:transparent;padding:7px 8px;font-size:14px}
-.grid td input:focus{outline:2px solid var(--focus);outline-offset:-2px;background:#fff}
+.colh input{color:var(--ink);border:0;background:transparent;font-weight:600;padding:2px 8px 5px;width:100%}
+.grid td input{color:var(--ink);display:block;width:100%;border:0;background:transparent;padding:7px 8px;font-size:14px}
+.grid td input:focus{outline:2px solid var(--focus);outline-offset:-2px;background:var(--cell-focus)}
 .grid td.num input{text-align:right;font-variant-numeric:tabular-nums}
 .grid td.err input{color:var(--red-ink)}
 .grid td.f input{color:var(--teal)}
-.grid tr.sel td{background:#F6EBDC}
+.grid tr.sel td{background:var(--sel)}
 .sh-note{font-size:13px;color:var(--muted);margin-top:10px;max-width:70em}
 .sh-note code{font-family:var(--mono);font-size:12px;background:var(--ivory);padding:1px 4px}
 
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 20px 0;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--teal);background:var(--doc);font-size:14px}
+.banner[hidden]{display:none}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 dialog{border:1px solid var(--ink);background:var(--doc);color:var(--ink);padding:24px;max-width:520px}
@@ -158,7 +167,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 <body>
 <div class="app">
   <aside class="side" id="side" aria-label="Documents and sheets">
-    <div class="brand"><span class="mark">TDO</span><span>Decision Desk<small>Private · this browser only</small></span></div>
+    <div class="brand"><span class="mark">TDO</span><span>Decision Desk<small>Private to you</small></span></div>
     <div class="side-tools">
       <label class="sr" for="q">Search</label>
       <input class="search" id="q" type="search" placeholder="Search titles and text">
@@ -194,12 +203,14 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
         <button class="btn danger small" type="button" id="delBtn">Delete</button>
       </div>
     </div>
+    <div class="banner" id="banner" hidden></div>
     <div class="canvas" id="canvas"></div>
   </main>
 </div>
 
 <div class="menu slash" id="slash" role="listbox" aria-label="Insert block"></div>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="linkDlg"><h2>Add a link</h2><label for="linkIn">Address</label><input id="linkIn" type="url" placeholder="https://…" style="display:block;width:100%;margin-top:6px;padding:8px;border:1px solid var(--rule);background:var(--paper)"><div class="row"><button class="btn ghost" id="linkNo" type="button">Cancel</button><button class="btn" id="linkYes" type="button">Add link</button></div></dialog>
 <dialog id="confirmDlg"><h2 id="cTitle"></h2><p id="cText"></p><div class="row"><button class="btn ghost" value="no" id="cNo">Cancel</button><button class="btn danger" id="cYes">Delete</button></div></dialog>
 
 <script>
@@ -293,7 +304,7 @@ function create(type,tpl){
   const it={id:uid(),type,eng:eng||'General',created:now(),updated:now()};
   if(type==='doc'){const T=DOC_T[tpl];it.title=T.title;it.html=T.html;}
   else{const T=JSON.parse(JSON.stringify(SHEET_T[tpl]));it.title=T.title;it.cols=T.cols;it.rows=T.rows;it.note=T.note||'';}
-  db.items.unshift(it);save(true);open(it.id);renderTree();
+  db.items.unshift(it);save(true);markDirty(it.id);open(it.id);renderTree();
   setTimeout(()=>{const t=$('titleIn');if(t){t.focus();t.select();}},30);
 }
 
@@ -304,7 +315,7 @@ const collapsed=new Set();
 function textOf(it){if(it.type==='doc'){const d=document.createElement('div');d.innerHTML=it.html||'';return d.textContent;}return it.rows.flat().join(' ')+' '+it.cols.join(' ');}
 function renderTree(){
   const q=$('q').value.trim().toLowerCase();
-  const items=db.items.filter(i=>!q||(i.title+' '+i.eng+' '+textOf(i)).toLowerCase().includes(q));
+  const items=db.items.slice().sort((a,b)=>String(b.created||'').localeCompare(String(a.created||''))).filter(i=>!q||(i.title+' '+i.eng+' '+textOf(i)).toLowerCase().includes(q));
   const groups={};items.forEach(i=>(groups[i.eng||'General']=groups[i.eng||'General']||[]).push(i));
   const names=Object.keys(groups).sort((a,b)=>a.localeCompare(b));
   $('tree').innerHTML=names.length?'':'<p style="padding:8px;color:var(--on-ink-muted);font-size:13px">'+(q?'Nothing matches.':'No files yet.')+'</p>';
@@ -342,7 +353,7 @@ function closeSide(){$('side').classList.remove('open');$('sideToggle').setAttri
 $('sideToggle').addEventListener('click',()=>{const o=$('side').classList.toggle('open');$('sideToggle').setAttribute('aria-expanded',String(o));});
 
 /* ---------------- open / main view ---------------- */
-function touch(){const it=current();if(!it)return;it.updated=now();save();}
+function touch(){const it=current();if(!it)return;it.updated=now();save();markDirty(it.id);}
 function open(id){
   curId=id;const it=current();renderTree();
   $('crumbs').hidden=$('actions').hidden=!it;
@@ -417,7 +428,7 @@ function cmd(c){
   else if(c==='hr')document.execCommand('insertHTML',false,'<hr><p><br></p>');
   else if(c==='table')document.execCommand('insertHTML',false,'<table><tbody>'+'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(3)+'</tbody></table><p><br></p>');
   else if(c==='date')document.execCommand('insertText',false,new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
-  else if(c==='link'){const u=prompt('Link address (https://…)');if(u&&/^(https?:|mailto:)/i.test(u.trim()))document.execCommand('createLink',false,u.trim());}
+  else if(c==='link'){askLink();return;}
   else if(c==='clear'){document.execCommand('removeFormat');document.execCommand('formatBlock',false,'<p>');}
   else document.execCommand(c);
   const it=current();if(it&&ed){it.html=ed.innerHTML;touch();}
@@ -563,33 +574,38 @@ function sheetOp(it,op){
 }
 
 /* ---------------- export, duplicate, delete, backup ---------------- */
-function download(name,type,data){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+// inside the Claude app, files go through the platform's save dialog; opened as a plain file, a normal download
+async function download(name,type,data,done){
+  const blob=new Blob([data],{type});
+  if(dl){try{await dl.save({filename:name,data:blob});toast(done);}catch(e){if(e&&e.code!=='declined'&&e.code!=='cancelled')toast('That download didn’t complete. Try again from a browser.');}return;}
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(done);
+}
 const fileName=s=>(s||'untitled').replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,80)||'untitled';
 $('exportBtn').addEventListener('click',()=>{
   const it=current();if(!it)return;
   if(it.type==='doc'){
     // Word opens HTML saved as .doc, keeping headings, lists and tables
     const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(it.title)+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;color:#18373B}blockquote{border-left:3pt solid #BF4646;padding-left:8pt;margin-left:0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4pt}.hint{color:#777;font-style:italic}ul.check{list-style:none}ul.check li:before{content:"\\2610  "}ul.check li.done:before{content:"\\2611  "}</style></head><body><h1>'+esc(it.title)+'</h1>'+it.html+'</body></html>';
-    download(fileName(it.title)+'.doc','application/msword','﻿'+html);toast('Downloaded. Open it in Word or Google Docs.');
+    download(fileName(it.title)+'.doc','application/msword','﻿'+html,'Downloaded. Open it in Word or Google Docs.');
   }else{
     const q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
     const lines=[it.cols.map(q).join(',')].concat(it.rows.map((row,r)=>row.map((_,c)=>q(display(it,r,c))).join(',')));
-    download(fileName(it.title)+'.csv','text/csv;charset=utf-8','﻿'+lines.join('\r\n'));toast('Downloaded. Open it in Excel or Google Sheets.');
+    download(fileName(it.title)+'.csv','text/csv;charset=utf-8','﻿'+lines.join('\r\n'),'Downloaded. Open it in Excel or Google Sheets.');
   }
 });
 $('printBtn').addEventListener('click',()=>window.print());
-$('dupBtn').addEventListener('click',()=>{const it=current();if(!it)return;const d=JSON.parse(JSON.stringify(it));d.id=uid();d.title=it.title+' (copy)';d.created=d.updated=now();db.items.unshift(d);save(true);open(d.id);toast('Duplicated.');});
+$('dupBtn').addEventListener('click',()=>{const it=current();if(!it)return;const d=JSON.parse(JSON.stringify(it));d.id=uid();d.title=it.title+' (copy)';d.created=d.updated=now();db.items.unshift(d);save(true);markDirty(d.id);open(d.id);toast('Duplicated.');});
 $('delBtn').addEventListener('click',()=>{const it=current();if(!it)return;
   $('cTitle').textContent='Delete “'+(it.title||'Untitled')+'”?';$('cText').textContent='This removes it from this browser. It can’t be undone unless you have a backup.';
   const dlg=$('confirmDlg');dlg.showModal();
-  $('cYes').onclick=()=>{dlg.close();db.items=db.items.filter(x=>x.id!==it.id);save(true);open(db.items[0]?db.items[0].id:null);toast('Deleted.');};
+  $('cYes').onclick=()=>{dlg.close();db.items=db.items.filter(x=>x.id!==it.id);save(true);cloudDelete(it.id);open(db.items[0]?db.items[0].id:null);toast('Deleted.');};
   $('cNo').onclick=()=>dlg.close();});
-$('backupBtn').addEventListener('click',()=>{download('decision-desk-backup-'+new Date().toISOString().slice(0,10)+'.json','application/json',JSON.stringify(db,null,1));toast('Backup downloaded. Keep it somewhere safe.');});
+$('backupBtn').addEventListener('click',()=>{download('decision-desk-backup-'+new Date().toISOString().slice(0,10)+'.json','application/json',JSON.stringify(db,null,1),'Backup downloaded. Keep it somewhere safe.');});
 $('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
 $('restoreFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
   rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||!Array.isArray(d.items))throw 0;
       const ids=new Set(db.items.map(i=>i.id));let added=0;
-      d.items.forEach(i=>{if(!i||!i.id||!['doc','sheet'].includes(i.type))return;if(ids.has(i.id))i.id=uid();if(i.type==='doc')i.html=sanitize(i.html||'');db.items.push(i);added++;});
+      d.items.forEach(i=>{if(!i||!i.id||!['doc','sheet'].includes(i.type))return;if(ids.has(i.id))i.id=uid();if(i.type==='doc')i.html=sanitize(i.html||'');db.items.push(i);markDirty(i.id);added++;});
       save(true);renderTree();open(curId||(db.items[0]&&db.items[0].id));toast('Restored '+added+' file'+(added===1?'':'s')+'.');}
     catch(err){toast('That file isn’t a Decision Desk backup.');}e.target.value='';};
   rd.readAsText(f);});
@@ -603,12 +619,85 @@ function sanitize(html){
   return t.innerHTML;
 }
 
+/* ---------------- link dialog ---------------- */
+let savedRange=null;
+function askLink(){const s=getSelection();savedRange=s.rangeCount?s.getRangeAt(0).cloneRange():null;$('linkIn').value='';$('linkDlg').showModal();$('linkIn').focus();}
+$('linkNo').addEventListener('click',()=>$('linkDlg').close());
+$('linkIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('linkYes').click();}});
+$('linkYes').addEventListener('click',()=>{const u=$('linkIn').value.trim();$('linkDlg').close();const ed=$('ed');if(!ed||!/^(https?:|mailto:)/i.test(u))return;
+  ed.focus();if(savedRange){const s=getSelection();s.removeAllRanges();s.addRange(savedRange);}
+  if(getSelection().isCollapsed)document.execCommand('insertHTML',false,'<a href="'+esc(u)+'">'+esc(u)+'</a>');else document.execCommand('createLink',false,u);
+  const it=current();if(it){it.html=ed.innerHTML;touch();}});
+
+/* ---------------- account storage ----------------
+   Inside the Claude app, each file is one document in the viewer's own private
+   collection (data/users/<id>), which nobody else can read, the artifact's owner included.
+   This browser keeps a copy too, so the Desk still works when opened as a plain file. */
+const C=window.claude&&typeof window.claude.use==='function'?window.claude:null;
+let cloudCol=null,dl=null;
+const dirtyT=new Map(),writing=new Set(),again=new Set();
+function note(t){$('storeNote').textContent=t;}
+function markDirty(id){if(!cloudCol)return;clearTimeout(dirtyT.get(id));dirtyT.set(id,setTimeout(()=>flush(id),800));}
+async function flush(id){
+  clearTimeout(dirtyT.get(id));dirtyT.delete(id);if(!cloudCol)return;if(writing.has(id)){again.add(id);return;}
+  const it=db.items.find(i=>i.id===id);if(!it)return;writing.add(id);
+  try{await cloudCol.doc(id).set(JSON.parse(JSON.stringify(it)));status('Saved to your account');}
+  catch(e){cloudErr(e);}
+  finally{writing.delete(id);if(again.has(id)){again.delete(id);flush(id);}}
+}
+async function cloudDelete(id){if(!cloudCol)return;clearTimeout(dirtyT.get(id));dirtyT.delete(id);try{await cloudCol.doc(id).delete();}catch(e){cloudErr(e);}}
+function cloudErr(e){const c=e&&e.code;
+  if(c==='invalid_argument')status('Not saved to your account: the file may be too large (about 250 KB), or you can only view this page. It’s still in this browser.');
+  else if(c==='quota_exceeded')status('Your account storage for the Desk is full. Delete some files.');
+  else status('Couldn’t reach your account. Saved in this browser; it will retry on your next edit.');}
+function busy(id){return dirtyT.has(id)||writing.has(id);}
+function editing(){const a=document.activeElement;return a&&a!==document.body&&$('canvas').contains(a);}
+function applyRemote(snap){
+  let changed=false,reopen=false;
+  snap.docChanges().forEach(ch=>{
+    const id=ch.doc.id;const local=db.items.find(i=>i.id===id);
+    if(ch.type==='removed'){if(!snap.metadata.fromCache&&local&&!busy(id)){db.items=db.items.filter(i=>i!==local);changed=true;if(id===curId)reopen=true;}return;}
+    const r=JSON.parse(JSON.stringify(ch.doc.data()||{}));
+    if(!['doc','sheet'].includes(r.type))return;
+    r.id=id;if(r.type==='doc')r.html=sanitize(r.html||'');
+    if(!local){db.items.push(r);changed=true;return;}
+    if(busy(id)||String(r.updated||'')<=String(local.updated||''))return;
+    if(id===curId&&editing())return;
+    Object.keys(local).forEach(k=>delete local[k]);Object.assign(local,r);changed=true;if(id===curId)reopen=true;
+  });
+  if(changed){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}renderTree();if(reopen||!current())open(current()?curId:((db.items[0]&&db.items[0].id)||null));}
+}
+function offerUpload(remoteIds){
+  const only=db.items.filter(i=>!remoteIds.has(i.id)&&!busy(i.id));const b=$('banner');
+  if(!only.length){b.hidden=true;return;}
+  b.innerHTML='<span>'+only.length+' file'+(only.length===1?' is':'s are')+' only in this browser.</span><span><button class="btn small" type="button" id="upYes">Save to my account</button> <button class="btn ghost small" type="button" id="upNo">Not now</button></span>';
+  b.hidden=false;
+  $('upYes').addEventListener('click',()=>{only.forEach(i=>flush(i.id));b.hidden=true;toast('Saving '+only.length+' file'+(only.length===1?'':'s')+' to your account.');});
+  $('upNo').addEventListener('click',()=>{b.hidden=true;});
+}
+async function connect(){
+  if(!C)return;
+  C.use('downloads').then(x=>{dl=x;}).catch(()=>{});
+  let d=null,u=null;try{[d,u]=await Promise.all([C.use('db'),C.use('user')]);}catch(e){}
+  if(!d||!u){note('Saved in this browser only. Back up regularly.');return;}
+  let id=null;try{id=await u.id();}catch(e){}
+  if(!id){note('Sign in to Claude to save to your account. Until then, files stay in this browser.');return;}
+  let col;try{col=d.collection('data/users/'+id);}catch(e){return;}
+  note('Connecting to your account…');let settled=false;
+  const timer=setTimeout(()=>{if(!settled)note('Can’t reach your account yet. Working from this browser’s copy.');},10000);
+  col.onSnapshot(snap=>{
+    cloudCol=col;applyRemote(snap);
+    if(!settled&&!snap.metadata.fromCache){settled=true;clearTimeout(timer);note('Saved to your Claude account. Private to you.');offerUpload(new Set(snap.docs.map(x=>x.id)));}
+  },()=>{settled=true;clearTimeout(timer);cloudCol=null;note('Account storage isn’t available here. Files stay in this browser; back up regularly.');});
+}
+
 /* ---------------- start ---------------- */
 load();
 if(!storageOK){$('storeNote').textContent='This browser is blocking storage, so nothing is kept after you close the page. Use Back up.';}
 let last=null;try{last=localStorage.getItem(KEY+':last');}catch(e){}
 renderTree();open(db.items.some(i=>i.id===last)?last:(db.items[0]?db.items[0].id:null));
-window.addEventListener('beforeunload',()=>{if(saveTimer)save(true);});
+window.addEventListener('beforeunload',()=>{if(saveTimer)save(true);[...dirtyT.keys()].forEach(id=>flush(id));});
+connect();
 })();
 </script>
 </body>

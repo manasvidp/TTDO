@@ -20,7 +20,10 @@ A Notion-style workspace with Word-like documents and spreadsheets, built for ru
   - Download as CSV for Excel or Google Sheets.
 - **Organising:** group files by engagement, search titles and text, and duplicate or delete files.
 
-**Storage:** everything is saved in the browser you use (localStorage). Nothing is sent anywhere.
+**Storage:**
+- **Opened in the Claude app** (the published page): each file is saved to that person's private storage on their Claude account. Nobody else can read it, the artifact's owner included, and a copy stays in the browser.
+- **Opened as a plain file:** files are saved in that browser only (localStorage). Nothing is sent anywhere.
+- When a browser holds files your account doesn't have yet, the Desk offers to save them to your account.
 - Use **Back up** to download one file holding everything, and **Restore** to load it on another computer or browser.
 - Clearing site data or using a private window loses anything that isn't backed up.
 
