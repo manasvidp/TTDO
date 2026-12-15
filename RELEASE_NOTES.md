@@ -95,7 +95,7 @@ I ran the test harness (Playwright, Chromium) against v5 at 1440, 1280, 768, 390
 
 ## Still unresolved: needs you
 1. **Audience (D1).** Kept as founder-led companies, as now.
-2. **Contact channel (D2).** The form still ends with "copy and paste into LinkedIn". No email address or booking link was added, because none was provided.
+2. **Contact channel (D2).** Done in v5.1 (below).
 3. **Fees (D3).** Not shown.
 4. **Founder bio (D4).** Unchanged apart from the heading. Practical experience and a photo are still needed. Nothing was invented.
 5. **Privacy commitments.** The privacy dialog promises that enquiry details are used only to reply, are not shared or used for marketing, and are deleted on request. Confirm these are true before publishing. Add registered company details if the business is incorporated.
@@ -105,6 +105,21 @@ I ran the test harness (Playwright, Chromium) against v5 at 1440, 1280, 768, 390
    - LEGO 2001 and 2005 lines (now tagged "Reported").
    - The 2005 NYT article. It is cited by title only, with no link.
 8. **Second 3D context.** Still two WebGL contexts once the invitation is reached. Making it one would need a larger refactor.
+
+## v5.1 additions
+- **Email contact (D2):** info.thedecisionoffice@gmail.com.
+  - The request panel's main button now opens the visitor's email app, with the request already filled in. LinkedIn stays as a second option.
+  - The address also appears beside the form, in the footer and in the privacy notice.
+  - Tested: the email link has the correct address, subject and body; no JavaScript errors; no overflow at 390px.
+- **Decision Desk (`desk/index.html`):** a private, Notion-style workspace with documents and sheets. See the README.
+  - Tested in Chromium:
+    - all templates;
+    - document formatting, the `/` block menu and checklists;
+    - formulas, including error cases (#DIV/0, #CYCLE, #NAME, #REF!), and formulas following their cells when rows or columns are inserted or deleted;
+    - Word and CSV downloads, Back up and Restore, duplicate and delete;
+    - persistence after reload, and the mobile layout (no overflow).
+  - A restored backup is cleaned before it's shown: scripts, event handlers and `javascript:` links are removed.
+  - Not tested: Safari, Firefox and real mobile devices.
 
 ## Readiness
 Credibility and accessibility have improved substantially, and the site is functionally sound. It is **not yet ready to publish** until items 2, 5 and 7 are settled. Items 1, 3, 4 and 6 are business decisions that don't block a soft launch.

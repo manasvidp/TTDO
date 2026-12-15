@@ -565,6 +565,7 @@ dialog.reader[open]{animation:rdin .5s var(--ease)}
 
 /* invitation: draft summary */
 .form-note{font-size:13.5px;color:var(--on-ink-muted)}
+.form-note a{color:var(--on-ink)}
 .result{margin-top:28px;border:1px solid var(--rule-ink);padding:clamp(18px,3vw,28px);display:grid;gap:16px;background:var(--ink-2)}
 .result:focus{outline:2px solid var(--blue);outline-offset:3px}
 .res-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EE8C86}
@@ -1108,7 +1109,7 @@ dialog.reader[open]{animation:rdin .5s var(--ease)}
         <div class="field full" id="f-decision"><label for="decision">What are you deciding? <small>Required</small></label><textarea id="decision" name="decision" placeholder="e.g. Whether to raise prices for existing customers before April" aria-required="true" aria-describedby="decision-err"></textarea><span class="err" id="decision-err" aria-live="polite"></span></div>
         <div class="field" id="f-when"><label for="when">By when? <small>Optional</small></label><input id="when" name="when" placeholder="e.g. End of March"><span class="err"></span></div>
         <div class="field" id="f-more"><label for="more">What makes it hard? <small>Optional</small></label><input id="more" name="more" placeholder="e.g. The team disagrees on the cause"><span class="err"></span></div>
-        <div class="submit"><button class="btn red" type="submit">Prepare my Decision Screen request <span class="arr" aria-hidden="true">→</span></button><span class="form-note">Nothing is sent until you choose to send it. <button type="button" class="linkbtn" data-open="rd-privacy">How we handle what you type</button></span></div>
+        <div class="submit"><button class="btn red" type="submit">Prepare my Decision Screen request <span class="arr" aria-hidden="true">→</span></button><span class="form-note">Nothing is sent until you choose to send it. Prefer to write directly? <a href="mailto:info.thedecisionoffice@gmail.com">info.thedecisionoffice@gmail.com</a>. <button type="button" class="linkbtn" data-open="rd-privacy">How we handle what you type</button></span></div>
       </form>
 
       <div class="result" id="result" hidden tabindex="-1">
@@ -1116,13 +1117,14 @@ dialog.reader[open]{animation:rdin .5s var(--ease)}
         <h3>Your Decision Screen request</h3>
         <dl class="res-sum" id="resSum"></dl>
         <ol class="res-next">
-          <li><b>Copy your request.</b><span>This website can't send messages yet, so nothing has left your browser.</span></li>
-          <li><b>Send it to Manasvi on LinkedIn.</b><span>Paste it into a message.</span></li>
+          <li><b>Send it by email.</b><span>“Email this request” opens your email app with it filled in, addressed to info.thedecisionoffice@gmail.com. Nothing has left your browser yet.</span></li>
+          <li><b>Or send it on LinkedIn.</b><span>Copy the request and paste it into a message to Manasvi.</span></li>
           <li><b>Agree a time.</b><span>She'll reply personally to set up your thirty minutes.</span></li>
         </ol>
         <pre id="resultText"></pre>
         <div class="btns">
-          <button class="btn red" type="button" id="copyBtn">Copy request</button>
+          <a class="btn red" id="mailBtn" href="mailto:info.thedecisionoffice@gmail.com">Email this request <span class="arr" aria-hidden="true">→</span></a>
+          <button class="btn ghost" type="button" id="copyBtn">Copy request</button>
           <a class="btn ghost" href="https://www.linkedin.com/in/manasvidpatel" target="_blank" rel="noopener">Open LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
           <button class="btn ghost" type="button" id="editBtn">Edit request</button>
           <span id="copyMsg" aria-live="polite" style="font-size:14px;color:var(--on-ink-muted)"></span>
@@ -1143,7 +1145,7 @@ dialog.reader[open]{animation:rdin .5s var(--ease)}
     <p class="foot-big"><span style="--d:0s">Before</span> <span style="--d:.08s">you</span> <span style="--d:.16s">decide,</span> <span style="--d:.26s"><em>investigate.</em></span></p>
     <div class="foot-row">
       <a class="brand" href="#top"><span class="mono-mark">TDO</span><span>The Decision Office</span></a>
-      <nav aria-label="Footer"><a href="#lab">Decision lab</a><a href="#method">Method</a><a href="#investigations">Investigations</a><a href="#offer">Decision Screen</a><a href="#founder">About</a><button type="button" class="linkbtn" data-open="rd-privacy">Privacy</button><a href="https://www.linkedin.com/in/manasvidpatel" target="_blank" rel="noopener">LinkedIn</a></nav>
+      <nav aria-label="Footer"><a href="#lab">Decision lab</a><a href="#method">Method</a><a href="#investigations">Investigations</a><a href="#offer">Decision Screen</a><a href="#founder">About</a><button type="button" class="linkbtn" data-open="rd-privacy">Privacy</button><a href="mailto:info.thedecisionoffice@gmail.com">info.thedecisionoffice@gmail.com</a><a href="https://www.linkedin.com/in/manasvidpatel" target="_blank" rel="noopener">LinkedIn</a></nav>
       <p>Decision investigation for founder-led companies · London · © 2026 The Decision Office</p>
     </div>
   </div>
@@ -1155,10 +1157,10 @@ dialog.reader[open]{animation:rdin .5s var(--ease)}
     <p class="label">Privacy</p>
     <h2 id="rd-privacy-t">What happens to what you type</h2>
     <div class="rd-grid" style="margin-top:24px">
-      <section><h3>The request form</h3><p>The form builds your request inside your browser. This website does not send, store or log it. It leaves your device only if you copy it and send it yourself, for example in a LinkedIn message, where LinkedIn's own privacy terms apply.</p></section>
+      <section><h3>The request form</h3><p>The form builds your request inside your browser. This website does not send, store or log it. It leaves your device only when you send it yourself: by email from your own email app, or in a LinkedIn message, where LinkedIn's own privacy terms apply.</p></section>
       <section><h3>No tracking</h3><p>This page sets no cookies and uses no analytics or advertising trackers.</p></section>
       <section><h3>Third-party files</h3><p>To display the page, your browser loads fonts from Google Fonts and the 3D library from jsDelivr. Like any web request, these services receive your IP address and browser details.</p></section>
-      <section><h3>If you get in touch</h3><p>What you send is used only to reply to you and arrange a Decision Screen. It is not shared or used for marketing. Ask at any time and it will be deleted.</p></section>
+      <section><h3>If you get in touch</h3><p>What you send is used only to reply to you and arrange a Decision Screen. It is not shared or used for marketing. Ask at any time and it will be deleted: write to <a href="mailto:info.thedecisionoffice@gmail.com">info.thedecisionoffice@gmail.com</a>.</p></section>
     </div>
   </div>
 </dialog>
@@ -1981,7 +1983,9 @@ form.addEventListener('submit',e=>{
   if(v('role'))rows.push(['Role',v('role')]);if(kind)rows.push(['Type of decision',kind]);
   rows.push(['Deciding',v('decision')]);if(v('when'))rows.push(['By when',v('when')]);if(v('more'))rows.push(['What makes it hard',v('more')]);
   $('resSum').innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('');
-  $('resultText').textContent='Hello Manasvi,\n\nI’d like a Decision Screen.\n\n'+rows.map(r=>r[0]+': '+r[1]).join('\n');
+  const body='Hello Manasvi,\n\nI’d like a Decision Screen.\n\n'+rows.map(r=>r[0]+': '+r[1]).join('\n');
+  $('resultText').textContent=body;
+  $('mailBtn').href='mailto:info.thedecisionoffice@gmail.com?subject='+encodeURIComponent('Decision Screen request: '+v('company'))+'&body='+encodeURIComponent(body);
   form.hidden=true;const r=$('result');r.hidden=false;r.focus({preventScroll:true});r.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});Sound.play('settle');
 });
 $('editBtn').addEventListener('click',()=>{$('result').hidden=true;form.hidden=false;$('copyMsg').textContent='';form.name.focus();});
